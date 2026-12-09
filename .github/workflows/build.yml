@@ -1,0 +1,26 @@
+yaml
+name: Build Edit On Release DLL
+
+on:
+  workflow_dispatch: # Lets you click "Run workflow" manually
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build x64 Release DLL
+        run: msbuild FortniteEditOnRelease.vcxproj /p:Configuration=Release /p:Platform=x64
+
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: FortniteEditOnRelease-DLL
+          path: x64/Release/*.dll
